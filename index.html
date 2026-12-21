@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consulta electoral · Juntas Municipales de Murcia</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f3f6f8;color:#193149}
+header.hero{background:#17354d;color:#fff;padding:34px 22px 26px;border-bottom:5px solid #d58b36}
+.hero-inner{max-width:1180px;margin:0 auto}
+.kicker{color:#f2bd76;font-weight:bold;letter-spacing:1.6px;font-size:11px;text-transform:uppercase}
+h1{margin:8px 0 8px;font-size:34px;line-height:1.12;color:#fff}
+.sub{color:#d9e3eb;font-size:15px;line-height:1.5;max-width:780px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{background:#23465f;border:1px solid #527085;border-radius:999px;padding:6px 12px;font-size:12.5px;color:#e5eef4}
+.chip b{color:#fff}
+main{max-width:1180px;margin:0 auto;padding:20px 16px 40px}
+.reports{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:6px 0 20px}
+.report{background:#fff;border:1px solid #d7e2e8;border-top:4px solid #d58b36;border-radius:8px;padding:16px}
+.report h2{font-size:16px;margin:0 0 6px;color:#17354d}
+.report p{font-size:13px;line-height:1.45;color:#526a7c;margin:0 0 12px}
+.btn{display:inline-block;text-decoration:none;background:#eef4f7;color:#17354d;border:1px solid #c4d5df;border-radius:6px;padding:8px 11px;font-size:12.5px;font-weight:bold;margin:0 6px 6px 0}
+.btn:hover{background:#dfeaf1}
+.btn.primary{background:#17354d;color:#fff;border-color:#17354d}
+.btn.primary:hover{background:#23465f}
+.btn.ghost{font-weight:normal}
+.toolbar{position:sticky;top:0;z-index:10;background:#f3f6f8f2;backdrop-filter:blur(4px);padding:12px 0 10px;border-bottom:1px solid #d7e2e8;margin-bottom:6px}
+.searchrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input[type=search]{flex:1 1 280px;padding:11px 14px;font-size:15px;border:1px solid #b9cbd6;border-radius:8px;background:#fff}
+.filters{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.fbtn{border:1px solid #b9cbd6;background:#fff;color:#17354d;border-radius:999px;padding:7px 13px;font-size:13px;cursor:pointer;font-weight:bold}
+.fbtn.active{background:#17354d;color:#fff;border-color:#17354d}
+.count{font-size:13px;color:#526a7c;margin:10px 2px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:12px}
+.card{background:#fff;border:1px solid #d7e2e8;border-radius:8px;padding:15px 16px 12px;display:flex;flex-direction:column}
+.card h3{margin:7px 0 4px;font-size:18px;color:#17354d;line-height:1.2}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.badge{font-size:10.5px;font-weight:bold;background:#eef4f7;color:#476175;border-radius:999px;padding:3px 8px}
+.badge.sharedb{background:#e8f4f1;color:#14685a}
+.badge.winb{background:#fff4df;color:#8a5a16}
+.ambito{font-size:12.5px;color:#476175;margin:2px 0 4px}
+.meta{font-size:12.5px;color:#526a7c;line-height:1.45;margin-bottom:8px}
+.bars-title{font-size:10.5px;font-weight:bold;text-transform:uppercase;letter-spacing:.5px;color:#7a8ea0;margin:4px 0 6px}
+.prow{display:grid;grid-template-columns:38px 1fr 52px 62px;align-items:center;gap:7px;font-size:12px;margin:4px 0}
+.plabel{font-weight:bold}
+.pbar{background:#e3ebf0;height:9px;border-radius:5px;overflow:hidden;display:block}
+.pfill{display:block;height:100%}
+.pfill.pp{background:#1f6fb2} .pfill.psoe{background:#d32029} .pfill.vox{background:#63993f}
+.pval{text-align:right} .pdelta{text-align:right;white-space:nowrap}
+.up{color:#137547;font-weight:bold} .down{color:#b42318;font-weight:bold}
+.btns{margin-top:auto;padding-top:12px}
+.card.extra{border-style:dashed}
+.note{background:#fff4df;border-left:4px solid #c97922;padding:12px 14px;font-size:13px;line-height:1.5;color:#4b3821;border-radius:4px;margin:14px 0 0}
+footer{max-width:1180px;margin:0 auto;padding:0 16px 26px;font-size:12px;color:#6b8094;line-height:1.5}
+.hidden{display:none!important}
+@media(max-width:640px){h1{font-size:26px} .prow{grid-template-columns:36px 1fr 48px 56px}}
+</style></head><body>
+<header class="hero"><div class="hero-inner">
+<div class="kicker">Municipio de Murcia · Consulta de datos</div>
+<h1>Juntas Municipales:<br>PDF por Junta y comparativa electoral</h1>
+<p class="sub">Busca una Junta y abre su dossier individual o la página exacta de esa Junta en los informes generales 2023–2026, municipales 2019–2023 y simulación 2026. Las fichas † son <b>ámbitos compartidos</b>: el resultado es el agregado de varias Juntas y se advierte en cada caso.</p>
+<div class="chips">
+<span class="chip"><b>67</b> Juntas</span><span class="chip"><b>67</b> dossiers PDF</span><span class="chip"><b>60</b> ámbitos comparables 2023–2026</span><span class="chip">Participación municipal <b>72,87% → 82,24%</b></span>
+</div></div></header>
+<main>
+<section class="reports">
+<div class="report"><h2>Generales 2023–2026</h2><p>Informe comparativo por secciones censales y Juntas (60 ámbitos), con agregaciones advertidas y cautela de provisionalidad 2026.</p><a class="btn primary" href="Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf" target="_blank" rel="noopener">Abrir informe (69 págs.)</a><a class="btn" href="Informe_Generales_2023_2026_Juntas_Municipales_Murcia.xlsx" target="_blank" rel="noopener">Excel de datos</a></div>
+<div class="report"><h2>Municipal 2019–2023 + simulación 2026</h2><p>Una página por Junta con escrutinios municipales 2019/2023 y, en la segunda parte, resultados generales 2026 con simulación hipotética de vocales (no oficial).</p><a class="btn primary" href="Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf" target="_blank" rel="noopener">Abrir comparativa (136 págs.)</a></div>
+<div class="report"><h2>Municipal 2019–2023</h2><p>Tabla y fichas municipales por Junta de los ciclos 2019 y 2023.</p><a class="btn" href="Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf" target="_blank" rel="noopener">Abrir PDF (67 págs.)</a><a class="btn" href="Tabla_electoral_Juntas_Municipales_Murcia_2019_2023.xlsx" target="_blank" rel="noopener">Tabla Excel</a></div>
+<div class="report"><h2>Datos 2023–2026 (CSV)</h2><p>Comparativa por ámbito en formato abierto para reutilizar o cruzar con otros datos.</p><a class="btn" href="comparativa_2023_2026_ambitos.csv" target="_blank" rel="noopener">Descargar CSV</a></div>
+</section>
+
+<div class="toolbar">
+<div class="searchrow"><input id="q" type="search" placeholder="Buscar Junta… (p. ej. Algezares, Carmen, Sucina)" aria-label="Buscar Junta"></div>
+<div class="filters">
+<button class="fbtn active" data-filter="all">Todas</button>
+<button class="fbtn" data-filter="exclusive">Ámbito exclusivo</button>
+<button class="fbtn" data-filter="shared">Ámbito compartido †</button>
+<button class="fbtn" data-filter="winner-change">Cambio de ganador en 2026</button>
+</div>
+<div class="count" id="count"></div>
+</div>
+
+<div class="grid" id="grid">
+
+<article class="card" data-group="exclusive" data-search="algezares algezares algezares">
+  <div class="badges"><span class='badge'>Ámbito exclusivo</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>Algezares</h3>
+  
+  <div class="meta">Participación <b>71,5% → 81,2%</b> <span class="up">(+9,8 pp)</span> · Secciones 6 → 6</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:37.1%"></span></span><span class="pval">37,1%</span><span class="pdelta down">-0,4 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:28.6%"></span></span><span class="pval">28,6%</span><span class="pdelta up">+1,5 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:24.9%"></span></span><span class="pval">24,9%</span><span class="pdelta up">+4,1 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_Algezares_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=8' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 8</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=1' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 1</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=70' target='_blank' rel='noopener'>Simulación 2026 · pág. 70</a></div>
+</article>
+<article class="card" data-group="exclusive" data-search="aljucer aljucer aljucer">
+  <div class="badges"><span class='badge'>Ámbito exclusivo</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>Aljucer</h3>
+  
+  <div class="meta">Participación <b>69,8% → 80,7%</b> <span class="up">(+10,9 pp)</span> · Secciones 6 → 6</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:39.3%"></span></span><span class="pval">39,3%</span><span class="pdelta down">-0,8 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:24.2%"></span></span><span class="pval">24,2%</span><span class="pdelta up">+2,0 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:27.3%"></span></span><span class="pval">27,3%</span><span class="pdelta up">+2,4 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_Aljucer_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=9' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 9</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=2' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 2</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=71' target='_blank' rel='noopener'>Simulación 2026 · pág. 71</a></div>
+</article>
+<article class="card" data-group="exclusive" data-search="alquerias alquerias alquerias">
+  <div class="badges"><span class='badge'>Ámbito exclusivo</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>Alquerias</h3>
+  
+  <div class="meta">Participación <b>76,4% → 84,0%</b> <span class="up">(+7,6 pp)</span> · Secciones 5 → 5</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:41.2%"></span></span><span class="pval">41,2%</span><span class="pdelta up">+1,0 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:20.6%"></span></span><span class="pval">20,6%</span><span class="pdelta down">-1,5 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:32.4%"></span></span><span class="pval">32,4%</span><span class="pdelta up">+2,1 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_Alquerias_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=10' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 10</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=3' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 3</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=72' target='_blank' rel='noopener'>Simulación 2026 · pág. 72</a></div>
+</article>
+<article class="card" data-group="shared" data-search="baños y mendigo baños y mendigo + carrascoy la murta + corvera baños y mendigo carrascoy la murta corvera">
+  <div class="badges"><span class='badge sharedb'>Ámbito compartido †</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>Baños y Mendigo</h3>
+  <div class='ambito'>Ámbito: <b>Baños y Mendigo + Carrascoy La Murta + Corvera</b></div>
+  <div class="meta">Participación <b>67,6% → 78,2%</b> <span class="up">(+10,5 pp)</span> · Secciones 2 → 2</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:40.1%"></span></span><span class="pval">40,1%</span><span class="pdelta down">-2,0 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:22.2%"></span></span><span class="pval">22,2%</span><span class="pdelta up">+1,7 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:30.2%"></span></span><span class="pval">30,2%</span><span class="pdelta up">+3,0 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_Banos_y_Mendigo_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=11' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 11</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=4' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 4</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=73' target='_blank' rel='noopener'>Simulación 2026 · pág. 73</a></div>
+</article>
+<article class="card" data-group="shared winner-change" data-search="barqueros barqueros + cañada hermosa barqueros cañada hermosa">
+  <div class="badges"><span class='badge sharedb'>Ámbito compartido †</span><span class='badge winb'>Ganador 2026: VOX</span></div>
+  <h3>Barqueros</h3>
+  <div class='ambito'>Ámbito: <b>Barqueros + Cañada Hermosa</b></div>
+  <div class="meta">Participación <b>77,6% → 81,9%</b> <span class="up">(+4,3 pp)</span> · Secciones 1 → 1</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:36.1%"></span></span><span class="pval">36,1%</span><span class="pdelta down">-3,7 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:21.9%"></span></span><span class="pval">21,9%</span><span class="pdelta up">+0,3 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:37.5%"></span></span><span class="pval">37,5%</span><span class="pdelta up">+4,0 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_Barqueros_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=12' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 12</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=5' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 5</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=74' target='_blank' rel='noopener'>Simulación 2026 · pág. 74</a></div>
+</article>
+<article class="card" data-group="exclusive" data-search="beniajan beniajan beniajan">
+  <div class="badges"><span class='badge'>Ámbito exclusivo</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>Beniajan</h3>
+  
+  <div class="meta">Participación <b>70,3% → 79,4%</b> <span class="up">(+9,0 pp)</span> · Secciones 10 → 10</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:36.7%"></span></span><span class="pval">36,7%</span><span class="pdelta down">-1,4 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:27.2%"></span></span><span class="pval">27,2%</span><span class="pdelta up">+2,7 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:28.1%"></span></span><span class="pval">28,1%</span><span class="pdelta up">+3,4 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_Beniajan_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=13' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 13</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=6' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 6</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=75' target='_blank' rel='noopener'>Simulación 2026 · pág. 75</a></div>
+</article>
+<article class="card" data-group="exclusive" data-search="cabezo de torres cabezo de torres cabezo de torres">
+  <div class="badges"><span class='badge'>Ámbito exclusivo</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>Cabezo de Torres</h3>
+  
+  <div class="meta">Participación <b>70,2% → 81,4%</b> <span class="up">(+11,2 pp)</span> · Secciones 11 → 11</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:40.4%"></span></span><span class="pval">40,4%</span><span class="pdelta up">+0,4 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:23.3%"></span></span><span class="pval">23,3%</span><span class="pdelta up">+1,3 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:27.7%"></span></span><span class="pval">27,7%</span><span class="pdelta up">+2,2 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_Cabezo_de_Torres_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=14' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 14</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=7' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 7</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=76' target='_blank' rel='noopener'>Simulación 2026 · pág. 76</a></div>
+</article>
+<article class="card" data-group="shared winner-change" data-search="cañada hermosa barqueros + cañada hermosa barqueros cañada hermosa">
+  <div class="badges"><span class='badge sharedb'>Ámbito compartido †</span><span class='badge winb'>Ganador 2026: VOX</span></div>
+  <h3>Cañada Hermosa</h3>
+  <div class='ambito'>Ámbito: <b>Barqueros + Cañada Hermosa</b></div>
+  <div class="meta">Participación <b>77,6% → 81,9%</b> <span class="up">(+4,3 pp)</span> · Secciones 1 → 1</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:36.1%"></span></span><span class="pval">36,1%</span><span class="pdelta down">-3,7 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:21.9%"></span></span><span class="pval">21,9%</span><span class="pdelta up">+0,3 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:37.5%"></span></span><span class="pval">37,5%</span><span class="pdelta up">+4,0 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_Canada_Hermosa_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=12' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 12</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=8' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 8</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=77' target='_blank' rel='noopener'>Simulación 2026 · pág. 77</a></div>
+</article>
+<article class="card" data-group="shared" data-search="cañadas de san pedro cañadas de san pedro + zeneta cañadas de san pedro zeneta">
+  <div class="badges"><span class='badge sharedb'>Ámbito compartido †</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>Cañadas de San Pedro</h3>
+  <div class='ambito'>Ámbito: <b>Cañadas de San Pedro + Zeneta</b></div>
+  <div class="meta">Participación <b>79,7% → 85,2%</b> <span class="up">(+5,5 pp)</span> · Secciones 2 → 2</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:42.1%"></span></span><span class="pval">42,1%</span><span class="pdelta up">+0,3 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:23.3%"></span></span><span class="pval">23,3%</span><span class="pdelta down">-3,4 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:29.4%"></span></span><span class="pval">29,4%</span><span class="pdelta up">+5,1 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_Canadas_de_San_Pedro_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=15' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 15</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=9' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 9</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=78' target='_blank' rel='noopener'>Simulación 2026 · pág. 78</a></div>
+</article>
+<article class="card" data-group="shared" data-search="carrascoy la murta baños y mendigo + carrascoy la murta + corvera baños y mendigo carrascoy la murta corvera">
+  <div class="badges"><span class='badge sharedb'>Ámbito compartido †</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>Carrascoy La Murta</h3>
+  <div class='ambito'>Ámbito: <b>Baños y Mendigo + Carrascoy La Murta + Corvera</b></div>
+  <div class="meta">Participación <b>67,6% → 78,2%</b> <span class="up">(+10,5 pp)</span> · Secciones 2 → 2</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:40.1%"></span></span><span class="pval">40,1%</span><span class="pdelta down">-2,0 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:22.2%"></span></span><span class="pval">22,2%</span><span class="pdelta up">+1,7 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:30.2%"></span></span><span class="pval">30,2%</span><span class="pdelta up">+3,0 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_Carrascoy_La_Murta_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=11' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 11</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=10' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 10</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=79' target='_blank' rel='noopener'>Simulación 2026 · pág. 79</a></div>
+</article>
+<article class="card" data-group="exclusive" data-search="casillas casillas casillas">
+  <div class="badges"><span class='badge'>Ámbito exclusivo</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>Casillas</h3>
+  
+  <div class="meta">Participación <b>71,8% → 81,4%</b> <span class="up">(+9,6 pp)</span> · Secciones 3 → 3</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:42.0%"></span></span><span class="pval">42,0%</span><span class="pdelta up">+1,1 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:20.6%"></span></span><span class="pval">20,6%</span><span class="pdelta down">-0,3 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:28.4%"></span></span><span class="pval">28,4%</span><span class="pdelta up">+2,5 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_Casillas_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=16' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 16</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=11' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 11</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=80' target='_blank' rel='noopener'>Simulación 2026 · pág. 80</a></div>
+</article>
+<article class="card" data-group="exclusive" data-search="centro este centro este centro este">
+  <div class="badges"><span class='badge'>Ámbito exclusivo</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>Centro Este</h3>
+  
+  <div class="meta">Participación <b>78,1% → 84,6%</b> <span class="up">(+6,5 pp)</span> · Secciones 12 → 12</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:49.9%"></span></span><span class="pval">49,9%</span><span class="pdelta down">-0,4 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:22.7%"></span></span><span class="pval">22,7%</span><span class="pdelta up">+4,5 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:19.4%"></span></span><span class="pval">19,4%</span><span class="pdelta up">+1,3 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_Centro_Este_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=17' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 17</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=12' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 12</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=81' target='_blank' rel='noopener'>Simulación 2026 · pág. 81</a></div>
+</article>
+<article class="card" data-group="exclusive" data-search="centro oeste centro oeste centro oeste">
+  <div class="badges"><span class='badge'>Ámbito exclusivo</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>Centro Oeste</h3>
+  
+  <div class="meta">Participación <b>78,1% → 85,7%</b> <span class="up">(+7,7 pp)</span> · Secciones 21 → 21</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:55.8%"></span></span><span class="pval">55,8%</span><span class="pdelta up">0,0 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:17.7%"></span></span><span class="pval">17,7%</span><span class="pdelta up">+2,4 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:20.6%"></span></span><span class="pval">20,6%</span><span class="pdelta up">+1,4 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_Centro_Oeste_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=18' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 18</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=13' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 13</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=82' target='_blank' rel='noopener'>Simulación 2026 · pág. 82</a></div>
+</article>
+<article class="card" data-group="exclusive" data-search="churra churra churra">
+  <div class="badges"><span class='badge'>Ámbito exclusivo</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>Churra</h3>
+  
+  <div class="meta">Participación <b>74,5% → 85,0%</b> <span class="up">(+10,5 pp)</span> · Secciones 7 → 7</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:43.1%"></span></span><span class="pval">43,1%</span><span class="pdelta up">+1,7 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:24.1%"></span></span><span class="pval">24,1%</span><span class="pdelta up">+1,6 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:22.7%"></span></span><span class="pval">22,7%</span><span class="pdelta up">+1,8 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_Churra_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=19' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 19</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=14' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 14</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=83' target='_blank' rel='noopener'>Simulación 2026 · pág. 83</a></div>
+</article>
+<article class="card" data-group="exclusive" data-search="cobatillas cobatillas cobatillas">
+  <div class="badges"><span class='badge'>Ámbito exclusivo</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>Cobatillas</h3>
+  
+  <div class="meta">Participación <b>73,9% → 80,9%</b> <span class="up">(+7,0 pp)</span> · Secciones 2 → 2</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:41.4%"></span></span><span class="pval">41,4%</span><span class="pdelta down">0,0 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:23.6%"></span></span><span class="pval">23,6%</span><span class="pdelta down">-1,2 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:27.1%"></span></span><span class="pval">27,1%</span><span class="pdelta up">+4,4 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_Cobatillas_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=20' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 20</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=15' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 15</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=84' target='_blank' rel='noopener'>Simulación 2026 · pág. 84</a></div>
+</article>
+<article class="card" data-group="shared" data-search="corvera baños y mendigo + carrascoy la murta + corvera baños y mendigo carrascoy la murta corvera">
+  <div class="badges"><span class='badge sharedb'>Ámbito compartido †</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>Corvera</h3>
+  <div class='ambito'>Ámbito: <b>Baños y Mendigo + Carrascoy La Murta + Corvera</b></div>
+  <div class="meta">Participación <b>67,6% → 78,2%</b> <span class="up">(+10,5 pp)</span> · Secciones 2 → 2</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:40.1%"></span></span><span class="pval">40,1%</span><span class="pdelta down">-2,0 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:22.2%"></span></span><span class="pval">22,2%</span><span class="pdelta up">+1,7 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:30.2%"></span></span><span class="pval">30,2%</span><span class="pdelta up">+3,0 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_Corvera_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=11' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 11</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=16' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 16</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=85' target='_blank' rel='noopener'>Simulación 2026 · pág. 85</a></div>
+</article>
+<article class="card" data-group="exclusive" data-search="distrito este distrito este distrito este">
+  <div class="badges"><span class='badge'>Ámbito exclusivo</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>Distrito Este</h3>
+  
+  <div class="meta">Participación <b>68,3% → 76,8%</b> <span class="up">(+8,6 pp)</span> · Secciones 16 → 16</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:43.4%"></span></span><span class="pval">43,4%</span><span class="pdelta down">-1,7 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:29.4%"></span></span><span class="pval">29,4%</span><span class="pdelta up">+6,5 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:19.2%"></span></span><span class="pval">19,2%</span><span class="pdelta up">+1,3 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_Distrito_Este_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=21' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 21</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=17' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 17</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=86' target='_blank' rel='noopener'>Simulación 2026 · pág. 86</a></div>
+</article>
+<article class="card" data-group="exclusive" data-search="distrito norte distrito norte distrito norte">
+  <div class="badges"><span class='badge'>Ámbito exclusivo</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>Distrito Norte</h3>
+  
+  <div class="meta">Participación <b>75,8% → 84,5%</b> <span class="up">(+8,8 pp)</span> · Secciones 23 → 23</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:45.3%"></span></span><span class="pval">45,3%</span><span class="pdelta up">+1,1 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:26.7%"></span></span><span class="pval">26,7%</span><span class="pdelta up">+2,5 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:18.7%"></span></span><span class="pval">18,7%</span><span class="pdelta up">+1,4 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_Distrito_Norte_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=22' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 22</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=18' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 18</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=87' target='_blank' rel='noopener'>Simulación 2026 · pág. 87</a></div>
+</article>
+<article class="card" data-group="exclusive" data-search="el carmen el carmen el carmen">
+  <div class="badges"><span class='badge'>Ámbito exclusivo</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>El Carmen</h3>
+  
+  <div class="meta">Participación <b>72,6% → 82,5%</b> <span class="up">(+9,8 pp)</span> · Secciones 21 → 21</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:42.5%"></span></span><span class="pval">42,5%</span><span class="pdelta up">+0,3 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:30.6%"></span></span><span class="pval">30,6%</span><span class="pdelta up">+6,2 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:17.1%"></span></span><span class="pval">17,1%</span><span class="pdelta up">+0,8 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_El_Carmen_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=23' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 23</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=19' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 19</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=88' target='_blank' rel='noopener'>Simulación 2026 · pág. 88</a></div>
+</article>
+<article class="card" data-group="exclusive" data-search="el esparragal el esparragal el esparragal">
+  <div class="badges"><span class='badge'>Ámbito exclusivo</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>El Esparragal</h3>
+  
+  <div class="meta">Participación <b>75,5% → 83,2%</b> <span class="up">(+7,7 pp)</span> · Secciones 6 → 6</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:43.7%"></span></span><span class="pval">43,7%</span><span class="pdelta down">-0,1 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:19.2%"></span></span><span class="pval">19,2%</span><span class="pdelta up">+0,8 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:28.3%"></span></span><span class="pval">28,3%</span><span class="pdelta up">+2,8 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_El_Esparragal_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=24' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 24</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=20' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 20</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=89' target='_blank' rel='noopener'>Simulación 2026 · pág. 89</a></div>
+</article>
+<article class="card" data-group="exclusive" data-search="el palmar el palmar el palmar">
+  <div class="badges"><span class='badge'>Ámbito exclusivo</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>El Palmar</h3>
+  
+  <div class="meta">Participación <b>66,6% → 78,2%</b> <span class="up">(+11,6 pp)</span> · Secciones 20 → 20</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:36.4%"></span></span><span class="pval">36,4%</span><span class="pdelta down">-2,9 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:27.8%"></span></span><span class="pval">27,8%</span><span class="pdelta up">+3,5 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:26.6%"></span></span><span class="pval">26,6%</span><span class="pdelta up">+3,9 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_El_Palmar_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=25' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 25</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=21' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 21</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=90' target='_blank' rel='noopener'>Simulación 2026 · pág. 90</a></div>
+</article>
+<article class="card" data-group="exclusive" data-search="el puntal el puntal el puntal">
+  <div class="badges"><span class='badge'>Ámbito exclusivo</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>El Puntal</h3>
+  
+  <div class="meta">Participación <b>74,4% → 84,7%</b> <span class="up">(+10,3 pp)</span> · Secciones 4 → 4</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:43.6%"></span></span><span class="pval">43,6%</span><span class="pdelta up">+1,9 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:25.8%"></span></span><span class="pval">25,8%</span><span class="pdelta up">+2,8 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:22.0%"></span></span><span class="pval">22,0%</span><span class="pdelta up">+1,0 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_El_Puntal_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=26' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 26</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=22' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 22</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=91' target='_blank' rel='noopener'>Simulación 2026 · pág. 91</a></div>
+</article>
+<article class="card" data-group="exclusive" data-search="el raal el raal el raal">
+  <div class="badges"><span class='badge'>Ámbito exclusivo</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>El Raal</h3>
+  
+  <div class="meta">Participación <b>72,5% → 81,5%</b> <span class="up">(+9,0 pp)</span> · Secciones 6 → 6</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:38.8%"></span></span><span class="pval">38,8%</span><span class="pdelta down">-3,7 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:25.1%"></span></span><span class="pval">25,1%</span><span class="pdelta down">-0,6 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:29.0%"></span></span><span class="pval">29,0%</span><span class="pdelta up">+5,3 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_El_Raal_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=27' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 27</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=23' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 23</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=92' target='_blank' rel='noopener'>Simulación 2026 · pág. 92</a></div>
+</article>
+<article class="card" data-group="exclusive" data-search="era alta era alta era alta">
+  <div class="badges"><span class='badge'>Ámbito exclusivo</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>Era Alta</h3>
+  
+  <div class="meta">Participación <b>70,6% → 80,3%</b> <span class="up">(+9,7 pp)</span> · Secciones 3 → 3</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:33.7%"></span></span><span class="pval">33,7%</span><span class="pdelta down">-4,4 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:24.5%"></span></span><span class="pval">24,5%</span><span class="pdelta up">+3,0 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:33.5%"></span></span><span class="pval">33,5%</span><span class="pdelta up">+4,6 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_Era_Alta_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=28' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 28</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=24' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 24</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=93' target='_blank' rel='noopener'>Simulación 2026 · pág. 93</a></div>
+</article>
+<article class="card" data-group="exclusive" data-search="espinardo espinardo espinardo">
+  <div class="badges"><span class='badge'>Ámbito exclusivo</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>Espinardo</h3>
+  
+  <div class="meta">Participación <b>69,1% → 78,8%</b> <span class="up">(+9,7 pp)</span> · Secciones 11 → 11</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:38.2%"></span></span><span class="pval">38,2%</span><span class="pdelta down">-0,5 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:29.5%"></span></span><span class="pval">29,5%</span><span class="pdelta up">+3,3 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:22.8%"></span></span><span class="pval">22,8%</span><span class="pdelta up">+2,7 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_Espinardo_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=29' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 29</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=25' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 25</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=94' target='_blank' rel='noopener'>Simulación 2026 · pág. 94</a></div>
+</article>
+<article class="card" data-group="exclusive" data-search="garres y lages garres y lages garres y lages">
+  <div class="badges"><span class='badge'>Ámbito exclusivo</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>Garres y Lages</h3>
+  
+  <div class="meta">Participación <b>71,0% → 82,0%</b> <span class="up">(+11,0 pp)</span> · Secciones 7 → 7</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:40.3%"></span></span><span class="pval">40,3%</span><span class="pdelta down">-1,7 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:23.4%"></span></span><span class="pval">23,4%</span><span class="pdelta down">-0,2 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:27.0%"></span></span><span class="pval">27,0%</span><span class="pdelta up">+5,3 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_Garres_y_Lages_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=30' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 30</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=26' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 26</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=95' target='_blank' rel='noopener'>Simulación 2026 · pág. 95</a></div>
+</article>
+<article class="card" data-group="shared" data-search="gea y truyols gea y truyols + jeronimo y avileses gea y truyols jeronimo y avileses">
+  <div class="badges"><span class='badge sharedb'>Ámbito compartido †</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>Gea y Truyols</h3>
+  <div class='ambito'>Ámbito: <b>Gea y Truyols + Jeronimo y Avileses</b></div>
+  <div class="meta">Participación <b>69,6% → 77,8%</b> <span class="up">(+8,1 pp)</span> · Secciones 1 → 1</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:38.8%"></span></span><span class="pval">38,8%</span><span class="pdelta up">+1,4 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:21.1%"></span></span><span class="pval">21,1%</span><span class="pdelta up">+0,9 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:33.4%"></span></span><span class="pval">33,4%</span><span class="pdelta down">-1,8 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_Gea_y_Truyols_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=31' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 31</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=27' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 27</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=96' target='_blank' rel='noopener'>Simulación 2026 · pág. 96</a></div>
+</article>
+<article class="card" data-group="exclusive" data-search="guadalupe guadalupe guadalupe">
+  <div class="badges"><span class='badge'>Ámbito exclusivo</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>Guadalupe</h3>
+  
+  <div class="meta">Participación <b>76,8% → 86,2%</b> <span class="up">(+9,4 pp)</span> · Secciones 6 → 6</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:41.9%"></span></span><span class="pval">41,9%</span><span class="pdelta up">+2,2 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:25.8%"></span></span><span class="pval">25,8%</span><span class="pdelta up">+0,3 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:24.0%"></span></span><span class="pval">24,0%</span><span class="pdelta up">+1,3 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_Guadalupe_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=32' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 32</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=28' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 28</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=97' target='_blank' rel='noopener'>Simulación 2026 · pág. 97</a></div>
+</article>
+<article class="card" data-group="exclusive" data-search="infante don juan manuel infante don juan manuel infante don juan manuel">
+  <div class="badges"><span class='badge'>Ámbito exclusivo</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>Infante Don Juan Manuel</h3>
+  
+  <div class="meta">Participación <b>75,1% → 83,9%</b> <span class="up">(+8,8 pp)</span> · Secciones 14 → 14</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:43.2%"></span></span><span class="pval">43,2%</span><span class="pdelta up">+0,5 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:28.5%"></span></span><span class="pval">28,5%</span><span class="pdelta up">+3,4 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:18.3%"></span></span><span class="pval">18,3%</span><span class="pdelta up">+1,8 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_Infante_Don_Juan_Manuel_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=33' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 33</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=29' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 29</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=98' target='_blank' rel='noopener'>Simulación 2026 · pág. 98</a></div>
+</article>
+<article class="card" data-group="exclusive" data-search="javali nuevo javali nuevo javali nuevo">
+  <div class="badges"><span class='badge'>Ámbito exclusivo</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>Javali Nuevo</h3>
+  
+  <div class="meta">Participación <b>75,5% → 82,0%</b> <span class="up">(+6,5 pp)</span> · Secciones 4 → 4</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:41.7%"></span></span><span class="pval">41,7%</span><span class="pdelta up">+2,0 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:28.0%"></span></span><span class="pval">28,0%</span><span class="pdelta down">-1,9 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:23.6%"></span></span><span class="pval">23,6%</span><span class="pdelta up">+3,1 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_Javali_Nuevo_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=34' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 34</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=99' target='_blank' rel='noopener'>Simulación 2026 · pág. 99</a></div>
+</article>
+<article class="card" data-group="exclusive" data-search="javali viejo javali viejo javali viejo">
+  <div class="badges"><span class='badge'>Ámbito exclusivo</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>Javali Viejo</h3>
+  
+  <div class="meta">Participación <b>73,5% → 82,3%</b> <span class="up">(+8,7 pp)</span> · Secciones 2 → 2</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:38.3%"></span></span><span class="pval">38,3%</span><span class="pdelta down">-2,3 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:24.1%"></span></span><span class="pval">24,1%</span><span class="pdelta up">+0,1 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:30.4%"></span></span><span class="pval">30,4%</span><span class="pdelta up">+4,1 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_Javali_Viejo_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=35' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 35</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=100' target='_blank' rel='noopener'>Simulación 2026 · pág. 100</a></div>
+</article>
+<article class="card" data-group="shared" data-search="jeronimo y avileses gea y truyols + jeronimo y avileses gea y truyols jeronimo y avileses">
+  <div class="badges"><span class='badge sharedb'>Ámbito compartido †</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>Jeronimo y Avileses</h3>
+  <div class='ambito'>Ámbito: <b>Gea y Truyols + Jeronimo y Avileses</b></div>
+  <div class="meta">Participación <b>69,6% → 77,8%</b> <span class="up">(+8,1 pp)</span> · Secciones 1 → 1</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:38.8%"></span></span><span class="pval">38,8%</span><span class="pdelta up">+1,4 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:21.1%"></span></span><span class="pval">21,1%</span><span class="pdelta up">+0,9 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:33.4%"></span></span><span class="pval">33,4%</span><span class="pdelta down">-1,8 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_Jeronimo_y_Avileses_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=31' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 31</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=32' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 32</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=101' target='_blank' rel='noopener'>Simulación 2026 · pág. 101</a></div>
+</article>
+<article class="card" data-group="exclusive" data-search="la albatalia la albatalia la albatalia">
+  <div class="badges"><span class='badge'>Ámbito exclusivo</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>La Albatalia</h3>
+  
+  <div class="meta">Participación <b>73,9% → 81,1%</b> <span class="up">(+7,2 pp)</span> · Secciones 2 → 2</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:39.9%"></span></span><span class="pval">39,9%</span><span class="pdelta up">0,0 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:24.3%"></span></span><span class="pval">24,3%</span><span class="pdelta down">-0,1 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:26.2%"></span></span><span class="pval">26,2%</span><span class="pdelta up">+3,9 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_La_Albatalia_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=36' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 36</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=33' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 33</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=102' target='_blank' rel='noopener'>Simulación 2026 · pág. 102</a></div>
+</article>
+<article class="card" data-group="exclusive" data-search="la alberca la alberca la alberca">
+  <div class="badges"><span class='badge'>Ámbito exclusivo</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>La Alberca</h3>
+  
+  <div class="meta">Participación <b>72,5% → 83,2%</b> <span class="up">(+10,8 pp)</span> · Secciones 10 → 10</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:39.2%"></span></span><span class="pval">39,2%</span><span class="pdelta up">+1,6 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:27.2%"></span></span><span class="pval">27,2%</span><span class="pdelta up">+2,1 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:22.7%"></span></span><span class="pval">22,7%</span><span class="pdelta up">+2,7 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_La_Alberca_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=37' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 37</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=34' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 34</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=103' target='_blank' rel='noopener'>Simulación 2026 · pág. 103</a></div>
+</article>
+<article class="card" data-group="exclusive" data-search="la arboleja la arboleja la arboleja">
+  <div class="badges"><span class='badge'>Ámbito exclusivo</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>La Arboleja</h3>
+  
+  <div class="meta">Participación <b>74,2% → 83,7%</b> <span class="up">(+9,5 pp)</span> · Secciones 2 → 2</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:43.0%"></span></span><span class="pval">43,0%</span><span class="pdelta down">-1,7 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:22.7%"></span></span><span class="pval">22,7%</span><span class="pdelta up">+2,4 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:24.9%"></span></span><span class="pval">24,9%</span><span class="pdelta up">+3,4 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_La_Arboleja_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=38' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 38</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=35' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 35</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=104' target='_blank' rel='noopener'>Simulación 2026 · pág. 104</a></div>
+</article>
+<article class="card" data-group="shared" data-search="la flota vista alegre la flota vista alegre + santiago y zaraiche la flota vista alegre santiago y zaraiche">
+  <div class="badges"><span class='badge sharedb'>Ámbito compartido †</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>La Flota Vista Alegre</h3>
+  <div class='ambito'>Ámbito: <b>La Flota Vista Alegre + Santiago y Zaraiche</b></div>
+  <div class="meta">Participación <b>80,0% → 87,4%</b> <span class="up">(+7,4 pp)</span> · Secciones 26 → 28</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:51.3%"></span></span><span class="pval">51,3%</span><span class="pdelta up">+2,6 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:22.2%"></span></span><span class="pval">22,2%</span><span class="pdelta up">+1,9 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:17.9%"></span></span><span class="pval">17,9%</span><span class="pdelta up">+0,9 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_La_Flota_Vista_Alegre_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=39' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 39</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=36' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 36</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=105' target='_blank' rel='noopener'>Simulación 2026 · pág. 105</a></div>
+</article>
+<article class="card" data-group="exclusive" data-search="la nora la nora la nora">
+  <div class="badges"><span class='badge'>Ámbito exclusivo</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>La Nora</h3>
+  
+  <div class="meta">Participación <b>72,9% → 81,7%</b> <span class="up">(+8,8 pp)</span> · Secciones 5 → 5</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:46.6%"></span></span><span class="pval">46,6%</span><span class="pdelta up">+2,1 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:20.0%"></span></span><span class="pval">20,0%</span><span class="pdelta down">-1,0 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:25.5%"></span></span><span class="pval">25,5%</span><span class="pdelta up">+0,7 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_La_Nora_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=40' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 40</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=106' target='_blank' rel='noopener'>Simulación 2026 · pág. 106</a></div>
+</article>
+<article class="card" data-group="exclusive" data-search="la purisima barriomar la purisima barriomar la purisima barriomar">
+  <div class="badges"><span class='badge'>Ámbito exclusivo</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>La Purisima Barriomar</h3>
+  
+  <div class="meta">Participación <b>61,9% → 71,2%</b> <span class="up">(+9,3 pp)</span> · Secciones 3 → 3</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:36.2%"></span></span><span class="pval">36,2%</span><span class="pdelta down">-5,2 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:33.2%"></span></span><span class="pval">33,2%</span><span class="pdelta up">+8,0 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:21.1%"></span></span><span class="pval">21,1%</span><span class="pdelta up">+0,4 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_La_Purisima_Barriomar_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=41' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 41</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=38' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 38</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=107' target='_blank' rel='noopener'>Simulación 2026 · pág. 107</a></div>
+</article>
+<article class="card" data-group="exclusive" data-search="la raya la raya la raya">
+  <div class="badges"><span class='badge'>Ámbito exclusivo</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>La Raya</h3>
+  
+  <div class="meta">Participación <b>71,9% → 81,9%</b> <span class="up">(+10,0 pp)</span> · Secciones 2 → 2</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:37.2%"></span></span><span class="pval">37,2%</span><span class="pdelta up">+0,4 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:25.9%"></span></span><span class="pval">25,9%</span><span class="pdelta up">+1,6 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:28.0%"></span></span><span class="pval">28,0%</span><span class="pdelta up">+0,9 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_La_Raya_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=42' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 42</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=39' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 39</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=108' target='_blank' rel='noopener'>Simulación 2026 · pág. 108</a></div>
+</article>
+<article class="card" data-group="exclusive" data-search="llano de brujas llano de brujas llano de brujas">
+  <div class="badges"><span class='badge'>Ámbito exclusivo</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>Llano de Brujas</h3>
+  
+  <div class="meta">Participación <b>73,4% → 82,3%</b> <span class="up">(+8,9 pp)</span> · Secciones 4 → 4</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:42.7%"></span></span><span class="pval">42,7%</span><span class="pdelta down">-0,6 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:21.2%"></span></span><span class="pval">21,2%</span><span class="pdelta up">+1,8 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:29.2%"></span></span><span class="pval">29,2%</span><span class="pdelta up">+2,6 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_Llano_de_Brujas_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=43' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 43</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=40' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 40</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=109' target='_blank' rel='noopener'>Simulación 2026 · pág. 109</a></div>
+</article>
+<article class="card" data-group="exclusive" data-search="lobosillo lobosillo lobosillo">
+  <div class="badges"><span class='badge'>Ámbito exclusivo</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>Lobosillo</h3>
+  
+  <div class="meta">Participación <b>64,5% → 78,0%</b> <span class="up">(+13,6 pp)</span> · Secciones 1 → 1</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:37.4%"></span></span><span class="pval">37,4%</span><span class="pdelta down">-7,4 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:31.6%"></span></span><span class="pval">31,6%</span><span class="pdelta up">+6,2 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:24.6%"></span></span><span class="pval">24,6%</span><span class="pdelta down">-0,9 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_Lobosillo_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=44' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 44</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=41' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 41</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=110' target='_blank' rel='noopener'>Simulación 2026 · pág. 110</a></div>
+</article>
+<article class="card" data-group="exclusive" data-search="los dolores los dolores los dolores">
+  <div class="badges"><span class='badge'>Ámbito exclusivo</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>Los Dolores</h3>
+  
+  <div class="meta">Participación <b>70,3% → 76,7%</b> <span class="up">(+6,5 pp)</span> · Secciones 4 → 4</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:40.9%"></span></span><span class="pval">40,9%</span><span class="pdelta down">-2,9 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:25.6%"></span></span><span class="pval">25,6%</span><span class="pdelta up">+1,4 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:24.6%"></span></span><span class="pval">24,6%</span><span class="pdelta up">+3,5 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_Los_Dolores_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=45' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 45</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=42' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 42</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=111' target='_blank' rel='noopener'>Simulación 2026 · pág. 111</a></div>
+</article>
+<article class="card" data-group="shared" data-search="los martinez del puerto los martinez del puerto + valladolises y lo jurado los martinez del puerto valladolises y lo jurado">
+  <div class="badges"><span class='badge sharedb'>Ámbito compartido †</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>Los Martinez del Puerto</h3>
+  <div class='ambito'>Ámbito: <b>Los Martinez del Puerto + Valladolises y Lo Jurado</b></div>
+  <div class="meta">Participación <b>73,0% → 82,1%</b> <span class="up">(+9,1 pp)</span> · Secciones 1 → 1</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:45.8%"></span></span><span class="pval">45,8%</span><span class="pdelta down">-0,2 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:19.5%"></span></span><span class="pval">19,5%</span><span class="pdelta up">+3,5 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:28.8%"></span></span><span class="pval">28,8%</span><span class="pdelta down">-2,9 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_Los_Martinez_del_Puerto_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=46' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 46</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=43' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 43</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=112' target='_blank' rel='noopener'>Simulación 2026 · pág. 112</a></div>
+</article>
+<article class="card" data-group="exclusive winner-change" data-search="los ramos los ramos los ramos">
+  <div class="badges"><span class='badge'>Ámbito exclusivo</span><span class='badge winb'>Ganador 2026: VOX</span></div>
+  <h3>Los Ramos</h3>
+  
+  <div class="meta">Participación <b>68,4% → 77,6%</b> <span class="up">(+9,2 pp)</span> · Secciones 2 → 2</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:32.5%"></span></span><span class="pval">32,5%</span><span class="pdelta down">-0,8 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:27.1%"></span></span><span class="pval">27,1%</span><span class="pdelta up">+1,3 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:33.9%"></span></span><span class="pval">33,9%</span><span class="pdelta up">+1,6 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_Los_Ramos_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=47' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 47</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=44' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 44</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=113' target='_blank' rel='noopener'>Simulación 2026 · pág. 113</a></div>
+</article>
+<article class="card" data-group="exclusive" data-search="monteagudo monteagudo monteagudo">
+  <div class="badges"><span class='badge'>Ámbito exclusivo</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>Monteagudo</h3>
+  
+  <div class="meta">Participación <b>70,1% → 78,6%</b> <span class="up">(+8,5 pp)</span> · Secciones 3 → 3</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:41.5%"></span></span><span class="pval">41,5%</span><span class="pdelta down">-3,9 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:21.2%"></span></span><span class="pval">21,2%</span><span class="pdelta up">+1,8 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:29.1%"></span></span><span class="pval">29,1%</span><span class="pdelta up">+3,3 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_Monteagudo_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=48' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 48</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=45' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 45</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=114' target='_blank' rel='noopener'>Simulación 2026 · pág. 114</a></div>
+</article>
+<article class="card" data-group="exclusive" data-search="nonduermas nonduermas nonduermas">
+  <div class="badges"><span class='badge'>Ámbito exclusivo</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>Nonduermas</h3>
+  
+  <div class="meta">Participación <b>68,5% → 81,2%</b> <span class="up">(+12,8 pp)</span> · Secciones 2 → 2</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:39.3%"></span></span><span class="pval">39,3%</span><span class="pdelta down">-3,9 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:24.3%"></span></span><span class="pval">24,3%</span><span class="pdelta up">+0,4 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:27.0%"></span></span><span class="pval">27,0%</span><span class="pdelta up">+5,2 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_Nonduermas_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=49' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 49</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=46' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 46</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=115' target='_blank' rel='noopener'>Simulación 2026 · pág. 115</a></div>
+</article>
+<article class="card" data-group="exclusive" data-search="puebla de soto puebla de soto puebla de soto">
+  <div class="badges"><span class='badge'>Ámbito exclusivo</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>Puebla de Soto</h3>
+  
+  <div class="meta">Participación <b>72,2% → 81,3%</b> <span class="up">(+9,1 pp)</span> · Secciones 2 → 2</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:40.1%"></span></span><span class="pval">40,1%</span><span class="pdelta down">-2,4 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:24.3%"></span></span><span class="pval">24,3%</span><span class="pdelta up">+1,8 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:26.8%"></span></span><span class="pval">26,8%</span><span class="pdelta up">+4,0 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_Puebla_de_Soto_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=50' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 50</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=47' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 47</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=116' target='_blank' rel='noopener'>Simulación 2026 · pág. 116</a></div>
+</article>
+<article class="card" data-group="exclusive" data-search="puente tocinos puente tocinos puente tocinos">
+  <div class="badges"><span class='badge'>Ámbito exclusivo</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>Puente Tocinos</h3>
+  
+  <div class="meta">Participación <b>70,2% → 81,4%</b> <span class="up">(+11,3 pp)</span> · Secciones 13 → 13</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:38.8%"></span></span><span class="pval">38,8%</span><span class="pdelta down">-0,4 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:25.9%"></span></span><span class="pval">25,9%</span><span class="pdelta up">+1,2 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:26.6%"></span></span><span class="pval">26,6%</span><span class="pdelta up">+3,4 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_Puente_Tocinos_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=51' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 51</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=48' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 48</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=117' target='_blank' rel='noopener'>Simulación 2026 · pág. 117</a></div>
+</article>
+<article class="card" data-group="exclusive" data-search="rincon de beniscornia rincon de beniscornia rincon de beniscornia">
+  <div class="badges"><span class='badge'>Ámbito exclusivo</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>Rincon de Beniscornia</h3>
+  
+  <div class="meta">Participación <b>73,9% → 84,7%</b> <span class="up">(+10,9 pp)</span> · Secciones 1 → 1</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:35.6%"></span></span><span class="pval">35,6%</span><span class="pdelta down">-2,1 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:28.4%"></span></span><span class="pval">28,4%</span><span class="pdelta up">+1,3 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:23.1%"></span></span><span class="pval">23,1%</span><span class="pdelta up">+5,1 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_Rincon_de_Beniscornia_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=52' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 52</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=49' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 49</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=118' target='_blank' rel='noopener'>Simulación 2026 · pág. 118</a></div>
+</article>
+<article class="card" data-group="exclusive" data-search="rincon de seca rincon de seca rincon de seca">
+  <div class="badges"><span class='badge'>Ámbito exclusivo</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>Rincon de Seca</h3>
+  
+  <div class="meta">Participación <b>69,5% → 79,8%</b> <span class="up">(+10,3 pp)</span> · Secciones 2 → 2</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:39.6%"></span></span><span class="pval">39,6%</span><span class="pdelta down">-3,5 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:22.4%"></span></span><span class="pval">22,4%</span><span class="pdelta down">-1,1 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:28.2%"></span></span><span class="pval">28,2%</span><span class="pdelta up">+6,6 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_Rincon_de_Seca_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=53' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 53</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=50' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 50</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=119' target='_blank' rel='noopener'>Simulación 2026 · pág. 119</a></div>
+</article>
+<article class="card" data-group="exclusive" data-search="san benito barrio del progreso san benito barrio del progreso san benito barrio del progreso">
+  <div class="badges"><span class='badge'>Ámbito exclusivo</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>San Benito Barrio del Progreso</h3>
+  
+  <div class="meta">Participación <b>70,3% → 80,9%</b> <span class="up">(+10,6 pp)</span> · Secciones 5 → 5</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:39.9%"></span></span><span class="pval">39,9%</span><span class="pdelta down">-1,2 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:24.1%"></span></span><span class="pval">24,1%</span><span class="pdelta up">+0,6 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:26.8%"></span></span><span class="pval">26,8%</span><span class="pdelta up">+4,4 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_San_Benito_Barrio_del_Progreso_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=54' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 54</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=51' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 51</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=120' target='_blank' rel='noopener'>Simulación 2026 · pág. 120</a></div>
+</article>
+<article class="card" data-group="exclusive" data-search="san benito–patiño san benito–patiño san benito–patiño">
+  <div class="badges"><span class='badge'>Ámbito exclusivo</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>San Benito–Patiño</h3>
+  
+  <div class="meta">Participación <b>70,8% → 81,7%</b> <span class="up">(+10,9 pp)</span> · Secciones 5 → 5</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:39.1%"></span></span><span class="pval">39,1%</span><span class="pdelta down">-2,3 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:25.2%"></span></span><span class="pval">25,2%</span><span class="pdelta up">+2,9 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:25.1%"></span></span><span class="pval">25,1%</span><span class="pdelta up">+3,5 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_San_Benito_Patino_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=55' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 55</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=52' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 52</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=121' target='_blank' rel='noopener'>Simulación 2026 · pág. 121</a></div>
+</article>
+<article class="card" data-group="exclusive" data-search="san gines san gines san gines">
+  <div class="badges"><span class='badge'>Ámbito exclusivo</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>San Gines</h3>
+  
+  <div class="meta">Participación <b>68,9% → 80,5%</b> <span class="up">(+11,6 pp)</span> · Secciones 3 → 3</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:40.2%"></span></span><span class="pval">40,2%</span><span class="pdelta down">-0,4 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:24.8%"></span></span><span class="pval">24,8%</span><span class="pdelta up">+0,4 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:26.6%"></span></span><span class="pval">26,6%</span><span class="pdelta up">+3,9 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_San_Gines_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=56' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 56</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=53' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 53</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=122' target='_blank' rel='noopener'>Simulación 2026 · pág. 122</a></div>
+</article>
+<article class="card" data-group="exclusive" data-search="san jose de la vega san jose de la vega san jose de la vega">
+  <div class="badges"><span class='badge'>Ámbito exclusivo</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>San Jose de la Vega</h3>
+  
+  <div class="meta">Participación <b>71,4% → 82,2%</b> <span class="up">(+10,8 pp)</span> · Secciones 4 → 4</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:37.0%"></span></span><span class="pval">37,0%</span><span class="pdelta down">-1,4 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:21.7%"></span></span><span class="pval">21,7%</span><span class="pdelta down">-0,8 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:30.5%"></span></span><span class="pval">30,5%</span><span class="pdelta up">+3,1 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_San_Jose_de_la_Vega_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=57' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 57</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=56' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 56</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=123' target='_blank' rel='noopener'>Simulación 2026 · pág. 123</a></div>
+</article>
+<article class="card" data-group="exclusive" data-search="san pio x san pio x san pio x">
+  <div class="badges"><span class='badge'>Ámbito exclusivo</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>San Pio X</h3>
+  
+  <div class="meta">Participación <b>71,7% → 81,8%</b> <span class="up">(+10,1 pp)</span> · Secciones 4 → 4</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:37.9%"></span></span><span class="pval">37,9%</span><span class="pdelta down">-0,1 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:29.8%"></span></span><span class="pval">29,8%</span><span class="pdelta up">+3,1 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:21.9%"></span></span><span class="pval">21,9%</span><span class="pdelta up">+2,0 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_San_Pio_X_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=58' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 58</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=57' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 57</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=124' target='_blank' rel='noopener'>Simulación 2026 · pág. 124</a></div>
+</article>
+<article class="card" data-group="exclusive" data-search="sangonera la seca sangonera la seca sangonera la seca">
+  <div class="badges"><span class='badge'>Ámbito exclusivo</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>Sangonera la Seca</h3>
+  
+  <div class="meta">Participación <b>68,2% → 79,2%</b> <span class="up">(+11,1 pp)</span> · Secciones 4 → 4</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:37.0%"></span></span><span class="pval">37,0%</span><span class="pdelta down">-3,7 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:19.5%"></span></span><span class="pval">19,5%</span><span class="pdelta down">-1,4 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:34.7%"></span></span><span class="pval">34,7%</span><span class="pdelta up">+4,6 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_Sangonera_la_Seca_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=59' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 59</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=54' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 54</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=125' target='_blank' rel='noopener'>Simulación 2026 · pág. 125</a></div>
+</article>
+<article class="card" data-group="exclusive" data-search="sangonera la verde sangonera la verde sangonera la verde">
+  <div class="badges"><span class='badge'>Ámbito exclusivo</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>Sangonera la Verde</h3>
+  
+  <div class="meta">Participación <b>70,6% → 81,7%</b> <span class="up">(+11,1 pp)</span> · Secciones 9 → 9</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:38.7%"></span></span><span class="pval">38,7%</span><span class="pdelta down">-1,3 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:23.1%"></span></span><span class="pval">23,1%</span><span class="pdelta down">-2,4 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:30.2%"></span></span><span class="pval">30,2%</span><span class="pdelta up">+5,8 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_Sangonera_la_Verde_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=60' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 60</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=55' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 55</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=126' target='_blank' rel='noopener'>Simulación 2026 · pág. 126</a></div>
+</article>
+<article class="card" data-group="exclusive" data-search="santa cruz santa cruz santa cruz">
+  <div class="badges"><span class='badge'>Ámbito exclusivo</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>Santa Cruz</h3>
+  
+  <div class="meta">Participación <b>74,4% → 81,3%</b> <span class="up">(+6,9 pp)</span> · Secciones 2 → 2</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:47.4%"></span></span><span class="pval">47,4%</span><span class="pdelta down">-2,6 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:15.6%"></span></span><span class="pval">15,6%</span><span class="pdelta down">-0,2 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:29.2%"></span></span><span class="pval">29,2%</span><span class="pdelta up">+1,9 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_Santa_Cruz_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=61' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 61</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=58' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 58</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=127' target='_blank' rel='noopener'>Simulación 2026 · pág. 127</a></div>
+</article>
+<article class="card" data-group="exclusive" data-search="santa maria de gracia san antonio santa maria de gracia san antonio santa maria de gracia san antonio">
+  <div class="badges"><span class='badge'>Ámbito exclusivo</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>Santa Maria de Gracia San Antonio</h3>
+  
+  <div class="meta">Participación <b>75,7% → 84,8%</b> <span class="up">(+9,1 pp)</span> · Secciones 11 → 11</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:48.1%"></span></span><span class="pval">48,1%</span><span class="pdelta up">+0,8 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:24.7%"></span></span><span class="pval">24,7%</span><span class="pdelta up">+2,8 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:18.8%"></span></span><span class="pval">18,8%</span><span class="pdelta up">+2,3 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_Santa_Maria_de_Gracia_San_Antonio_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=62' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 62</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=59' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 59</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=128' target='_blank' rel='noopener'>Simulación 2026 · pág. 128</a></div>
+</article>
+<article class="card" data-group="exclusive" data-search="santiago el mayor santiago el mayor santiago el mayor">
+  <div class="badges"><span class='badge'>Ámbito exclusivo</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>Santiago el Mayor</h3>
+  
+  <div class="meta">Participación <b>71,5% → 82,0%</b> <span class="up">(+10,4 pp)</span> · Secciones 5 → 5</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:36.5%"></span></span><span class="pval">36,5%</span><span class="pdelta up">+1,9 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:30.7%"></span></span><span class="pval">30,7%</span><span class="pdelta up">+1,5 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:23.0%"></span></span><span class="pval">23,0%</span><span class="pdelta up">+2,5 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_Santiago_el_Mayor_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=63' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 63</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=60' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 60</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=129' target='_blank' rel='noopener'>Simulación 2026 · pág. 129</a></div>
+</article>
+<article class="card" data-group="shared" data-search="santiago y zaraiche la flota vista alegre + santiago y zaraiche la flota vista alegre santiago y zaraiche">
+  <div class="badges"><span class='badge sharedb'>Ámbito compartido †</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>Santiago y Zaraiche</h3>
+  <div class='ambito'>Ámbito: <b>La Flota Vista Alegre + Santiago y Zaraiche</b></div>
+  <div class="meta">Participación <b>80,0% → 87,4%</b> <span class="up">(+7,4 pp)</span> · Secciones 26 → 28</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:51.3%"></span></span><span class="pval">51,3%</span><span class="pdelta up">+2,6 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:22.2%"></span></span><span class="pval">22,2%</span><span class="pdelta up">+1,9 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:17.9%"></span></span><span class="pval">17,9%</span><span class="pdelta up">+0,9 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_Santiago_y_Zaraiche_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=39' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 39</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=61' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 61</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=130' target='_blank' rel='noopener'>Simulación 2026 · pág. 130</a></div>
+</article>
+<article class="card" data-group="exclusive" data-search="santo angel santo angel santo angel">
+  <div class="badges"><span class='badge'>Ámbito exclusivo</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>Santo Angel</h3>
+  
+  <div class="meta">Participación <b>75,7% → 84,0%</b> <span class="up">(+8,3 pp)</span> · Secciones 5 → 5</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:41.7%"></span></span><span class="pval">41,7%</span><span class="pdelta up">+2,1 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:25.6%"></span></span><span class="pval">25,6%</span><span class="pdelta up">+1,4 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:21.5%"></span></span><span class="pval">21,5%</span><span class="pdelta up">+2,3 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_Santo_Angel_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=64' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 64</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=62' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 62</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=131' target='_blank' rel='noopener'>Simulación 2026 · pág. 131</a></div>
+</article>
+<article class="card" data-group="exclusive winner-change" data-search="sucina sucina sucina">
+  <div class="badges"><span class='badge'>Ámbito exclusivo</span><span class='badge winb'>Ganador 2026: VOX</span></div>
+  <h3>Sucina</h3>
+  
+  <div class="meta">Participación <b>73,0% → 82,5%</b> <span class="up">(+9,5 pp)</span> · Secciones 1 → 1</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:35.6%"></span></span><span class="pval">35,6%</span><span class="pdelta down">-7,5 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:20.9%"></span></span><span class="pval">20,9%</span><span class="pdelta up">+1,5 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:38.3%"></span></span><span class="pval">38,3%</span><span class="pdelta up">+6,4 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_Sucina_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=65' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 65</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=63' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 63</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=132' target='_blank' rel='noopener'>Simulación 2026 · pág. 132</a></div>
+</article>
+<article class="card" data-group="exclusive" data-search="torreaguera torreaguera torreaguera">
+  <div class="badges"><span class='badge'>Ámbito exclusivo</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>Torreaguera</h3>
+  
+  <div class="meta">Participación <b>70,4% → 80,4%</b> <span class="up">(+10,0 pp)</span> · Secciones 7 → 7</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:38.5%"></span></span><span class="pval">38,5%</span><span class="pdelta down">-3,3 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:26.2%"></span></span><span class="pval">26,2%</span><span class="pdelta up">+1,6 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:27.3%"></span></span><span class="pval">27,3%</span><span class="pdelta up">+4,5 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_Torreaguera_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=66' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 66</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=64' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 64</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=133' target='_blank' rel='noopener'>Simulación 2026 · pág. 133</a></div>
+</article>
+<article class="card" data-group="shared" data-search="valladolises y lo jurado los martinez del puerto + valladolises y lo jurado los martinez del puerto valladolises y lo jurado">
+  <div class="badges"><span class='badge sharedb'>Ámbito compartido †</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>Valladolises y Lo Jurado</h3>
+  <div class='ambito'>Ámbito: <b>Los Martinez del Puerto + Valladolises y Lo Jurado</b></div>
+  <div class="meta">Participación <b>73,0% → 82,1%</b> <span class="up">(+9,1 pp)</span> · Secciones 1 → 1</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:45.8%"></span></span><span class="pval">45,8%</span><span class="pdelta down">-0,2 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:19.5%"></span></span><span class="pval">19,5%</span><span class="pdelta up">+3,5 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:28.8%"></span></span><span class="pval">28,8%</span><span class="pdelta down">-2,9 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_Valladolises_y_Lo_Jurado_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=46' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 46</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=65' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 65</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=134' target='_blank' rel='noopener'>Simulación 2026 · pág. 134</a></div>
+</article>
+<article class="card" data-group="exclusive" data-search="zarandona zarandona zarandona">
+  <div class="badges"><span class='badge'>Ámbito exclusivo</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>Zarandona</h3>
+  
+  <div class="meta">Participación <b>72,1% → 82,4%</b> <span class="up">(+10,4 pp)</span> · Secciones 5 → 5</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:43.5%"></span></span><span class="pval">43,5%</span><span class="pdelta down">-1,2 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:22.2%"></span></span><span class="pval">22,2%</span><span class="pdelta up">+2,1 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:24.6%"></span></span><span class="pval">24,6%</span><span class="pdelta up">+2,9 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_Zarandona_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=67' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 67</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=66' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 66</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=135' target='_blank' rel='noopener'>Simulación 2026 · pág. 135</a></div>
+</article>
+<article class="card" data-group="shared" data-search="zeneta cañadas de san pedro + zeneta cañadas de san pedro zeneta">
+  <div class="badges"><span class='badge sharedb'>Ámbito compartido †</span><span class='badge winb'>Ganador 2026: PP</span></div>
+  <h3>Zeneta</h3>
+  <div class='ambito'>Ámbito: <b>Cañadas de San Pedro + Zeneta</b></div>
+  <div class="meta">Participación <b>79,7% → 85,2%</b> <span class="up">(+5,5 pp)</span> · Secciones 2 → 2</div>
+  <div class="bars-title">Cuota 2026 sobre válidos (Δ pp frente a 2023)</div>
+  <div class="prow"><span class="plabel">PP</span><span class="pbar"><span class="pfill pp" style="width:42.1%"></span></span><span class="pval">42,1%</span><span class="pdelta up">+0,3 pp</span></div><div class="prow"><span class="plabel">PSOE</span><span class="pbar"><span class="pfill psoe" style="width:23.3%"></span></span><span class="pval">23,3%</span><span class="pdelta down">-3,4 pp</span></div><div class="prow"><span class="plabel">VOX</span><span class="pbar"><span class="pfill vox" style="width:29.4%"></span></span><span class="pval">29,4%</span><span class="pdelta up">+5,1 pp</span></div>
+  <div class="btns"><a class='btn primary' href='Dossier_Investigacion_Zeneta_2021_2026.pdf' target='_blank' rel='noopener'>📄 Dossier de la Junta</a><a class='btn' href='Informe_Generales_2023_2026_Juntas_Municipales_Murcia.pdf#page=15' target='_blank' rel='noopener'>Generales 2023–2026 · pág. 15</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Municipales_Murcia_2019_2023.pdf#page=67' target='_blank' rel='noopener'>Municipal 2019–2023 · pág. 67</a><a class='btn ghost' href='Comparativa_electoral_Juntas_Murcia_2019_2023_2026_simulacion.pdf#page=136' target='_blank' rel='noopener'>Simulación 2026 · pág. 136</a></div>
+</article>
+</div>
+<div class="note"><b>Advertencias:</b> los resultados de <b>noviembre de 2026 son provisionales</b> (recuento por mesa/sección, a falta del escrutinio general definitivo) y el voto CERA no se asigna a ninguna Junta. En los ámbitos † el resultado se muestra solo como <b>agregado</b>. La simulación de vocales de 2026 es un ejercicio hipotético: las generales no eligen vocales de Junta.</div>
+</main>
+<footer>coordinado por Andrés F. Guerrero Martínez - GMPSOE - Murcia · Datos: Ministerio del Interior (Infoelectoral), BORM (relaciones de secciones y mesas) y resultados municipales del Ayuntamiento de Murcia, tal como se documentan en cada PDF.</footer>
+<script>
+(function(){
+  var q=document.getElementById('q'), grid=document.getElementById('grid'), count=document.getElementById('count');
+  var cards=[].slice.call(grid.children), filter='all';
+  function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/\u0300-\u036f/g,'');}
+  function apply(){
+    var text=norm(q.value.trim()), shown=0;
+    cards.forEach(function(c){
+      var okF = filter==='all' || (' '+c.getAttribute('data-group')+' ').indexOf(' '+filter+' ')>=0;
+      var okT = !text || norm(c.getAttribute('data-search')).indexOf(text)>=0 || norm(c.textContent).indexOf(text)>=0;
+      var show=okF&&okT; c.classList.toggle('hidden',!show); if(show) shown++;
+    });
+    count.textContent='Mostrando '+shown+' de '+cards.length+' documentos';
+  }
+  q.addEventListener('input',apply);
+  document.querySelectorAll('.fbtn').forEach(function(b){ b.addEventListener('click',function(){
+    document.querySelectorAll('.fbtn').forEach(function(x){x.classList.remove('active');});
+    b.classList.add('active'); filter=b.getAttribute('data-filter'); apply();
+  });});
+  apply();
+})();
+</script></body></html>
